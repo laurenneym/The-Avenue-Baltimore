@@ -13,7 +13,7 @@
 <meta property="og:title" content="The Avenue · Southern Kitchen & Social · Baltimore">
 <meta property="og:description" content="Upscale Southern, now open on Water Street. Now open.">
 <meta property="og:url" content="https://avenuebaltimore.com/">
-<meta property="og:image" content="https://avenuebaltimore.com/images/dining.jpg">
+<meta property="og:image" content="https://avenuebaltimore.com/images/crab-cake.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -28,8 +28,10 @@
   "image": "https://avenuebaltimore.com/images/dining.jpg",
   "servesCuisine": ["Southern", "Comfort Food"],
   "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "12:00", "closes": "16:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "23:59"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "12:00", "closes": "16:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "17:00", "closes": "23:59"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:00", "closes": "16:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "17:00", "closes": "01:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "16:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "17:00", "closes": "23:59"}
   ],
@@ -344,13 +346,89 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
 @media (max-width:480px){.lf-seal-a .seal{width:170px}.lf-seal-b .seal{width:140px}.lf-seal-c .seal{width:124px}.lf-links{flex-direction:column;gap:14px}}
 @media (prefers-reduced-motion:reduce){.lf-seals .ring{animation:none}}
 .lf-est{margin-top:-6px!important;letter-spacing:.42em!important}
+.hrs .h-ln{display:block;line-height:1.5;white-space:nowrap}@media (max-width:620px){.hrs li{flex-direction:column;align-items:flex-start;gap:8px}.hrs .h-time{text-align:left}}.hrs .h-ln em{font-style:normal;font-family:'Jost',Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7A6E62;margin-right:12px}
+@media (min-width:1000px){.photos img{flex:1 1 0}}
+@media (max-width:620px){.photos-inner{gap:8px}.photos img{flex:1 1 calc(50% - 4px)}}
+
+/* ===== Slideshow ===== */
+.ss{position:relative;height:clamp(460px,82vh,860px);overflow:hidden;background:#1E4240;outline:none;touch-action:pan-y}
+.ss-track,.ss-slide{position:absolute;inset:0;margin:0}
+.ss-slide{opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
+.ss-slide.is-on{opacity:1;visibility:visible;transition:opacity 1.4s ease,visibility 0s}
+.ss-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.ss-slide.is-on img{animation:ssZoom 8s cubic-bezier(.25,.6,.3,1) forwards}
+@keyframes ssZoom{from{transform:scale(1.14) translate3d(0,1.5%,0)}to{transform:scale(1.02) translate3d(0,0,0)}}
+.ss-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,24,23,.28) 0%,rgba(12,24,23,0) 30%,rgba(12,24,23,0) 50%,rgba(12,24,23,.75) 100%),radial-gradient(ellipse at 0% 100%,rgba(12,24,23,.45),rgba(12,24,23,0) 55%)}
+.ss-cap{position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(64px,9vh,96px);z-index:2;display:flex;flex-direction:column;gap:10px;max-width:min(620px,80vw);color:#F4EFE6}
+.ss-num{font-size:12px;letter-spacing:.32em;color:#E2CBA2}
+.ss-title{font-family:'Bodoni Moda','Didot',Georgia,serif;font-size:clamp(32px,4.4vw,60px);line-height:1.05}
+.ss-sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(18px,1.6vw,23px);color:#E8DFCF}
+.ss-cap > *{opacity:0;transform:translateY(18px)}
+.ss-slide.is-on .ss-cap > *{animation:ssUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+.ss-slide.is-on .ss-num{animation-delay:.5s}.ss-slide.is-on .ss-title{animation-delay:.65s}.ss-slide.is-on .ss-sub{animation-delay:.8s}
+@keyframes ssUp{to{opacity:1;transform:none}}
+.ss-arrow{position:absolute;top:50%;z-index:3;width:56px;height:56px;margin-top:-28px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(244,239,230,.55);border-radius:50%;background:rgba(12,24,23,.18);color:#F4EFE6;cursor:pointer;backdrop-filter:blur(4px);transition:background .3s,border-color .3s,transform .3s}
+.ss-arrow:hover{background:rgba(244,239,230,.92);color:#1E4240;border-color:transparent}
+.ss-prev{left:clamp(14px,2.4vw,36px)}.ss-next{right:clamp(14px,2.4vw,36px)}
+.ss-dots{position:absolute;z-index:3;right:clamp(20px,5vw,80px);bottom:clamp(64px,9vh,96px);display:flex;gap:10px}
+.ss-dot{width:46px;height:20px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.ss-dot i{position:relative;display:block;width:100%;height:2px;background:rgba(244,239,230,.35);overflow:hidden}
+.ss-dot i::after{content:"";position:absolute;inset:0;background:#E2CBA2;transform:scaleX(0);transform-origin:left}
+.ss-dot.is-done i::after{transform:scaleX(1)}
+.ss-dot.is-on i::after{animation:ssBar var(--ss-dur,6s) linear forwards}
+.ss.is-paused .ss-dot.is-on i::after{animation-play-state:paused}
+@keyframes ssBar{to{transform:scaleX(1)}}
+.ss:focus-visible{box-shadow:inset 0 0 0 3px #E2CBA2}
+@media (max-width:760px){
+ .ss{height:min(78svh,620px)}
+ .ss-arrow{width:44px;height:44px;margin-top:-22px}
+ .ss-cap{bottom:76px;right:20px}
+ .ss-dots{left:20px;right:20px;bottom:32px;justify-content:space-between}
+ .ss-dot{flex:1;width:auto}
+}
+@media (prefers-reduced-motion:reduce){.ss-slide.is-on img,.ss-slide.is-on .ss-cap > *{animation:none;opacity:1;transform:none}.ss-slide img{transform:none}.ss-slide{transition:none}}
+
+
+/* ===== Hero background film ===== */
+.lf-hero .emb{display:none}
+.hero-vid{position:absolute;inset:0;z-index:0;overflow:hidden;background:#1E4240}
+.hero-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hero-vid::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(8,18,17,.58) 0%,rgba(8,18,17,.3) 65%,rgba(8,18,17,.05) 100%),linear-gradient(180deg,rgba(8,18,17,.38) 0%,rgba(8,18,17,.12) 40%,rgba(8,18,17,.18) 70%,rgba(8,18,17,.6) 100%)}
+.lf-hero::before,.lf-hero::after{z-index:1}.lf-hero::before{opacity:.18!important}
+.lf-hero .lf-logo img{filter:drop-shadow(0 8px 24px rgba(0,0,0,.45))}
+.lf-hero .lf-addr{text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.lf-hero .lf-res{background:rgba(18,40,38,.35);backdrop-filter:blur(2px)}
+
+/* ===== Clear nav over the film + sound ===== */
+.topnav.is-clear{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom-color:transparent;padding-top:10px;padding-bottom:10px;transition:background .45s,border-color .45s,padding .45s,box-shadow .45s}
+.topnav.is-clear .tlinks a{color:#F4EFE6;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.topnav.is-clear .tlinks a.active{color:#E2CBA2}
+.topnav.is-clear .navtog span{background:#F4EFE6}
+.topnav.is-clear .btn.sm{background:transparent;border:1px solid rgba(244,239,230,.8);color:#F4EFE6}
+.topnav.is-clear .btn.sm:hover{background:#F4EFE6;color:#1E4240}
+.topnav.is-clear.is-solid{background:var(--page);border-bottom-color:rgba(189,154,105,.35);box-shadow:0 8px 24px -18px rgba(0,0,0,.4)}
+.topnav.is-clear.is-solid .tlinks a{color:var(--ink);text-shadow:none}
+.topnav.is-clear.is-solid .tlinks a.active{color:var(--brass-ink)}
+.topnav.is-clear.is-solid .navtog span{background:var(--ink)}
+.topnav.is-clear.is-solid .btn.sm{background:var(--midnight);border-color:var(--midnight);color:#F4EFE6}
+.topnav.is-clear.open{background:var(--page)}
+.topnav.is-clear.open .navtog span{background:var(--ink)}
+@media (max-width:1100px){.topnav.is-clear .tlinks a{color:var(--ink)!important;text-shadow:none}}
+.lf-hero{min-height:100vh!important;min-height:100svh!important}
+.lf-hero .lf-hero-c{padding-top:clamp(96px,14vh,140px)!important}
+.reel-sound{position:absolute;z-index:3;right:clamp(16px,2.4vw,36px);bottom:clamp(20px,4vh,40px);display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(244,239,230,.65);border-radius:999px;background:rgba(8,18,17,.35);color:#F4EFE6;font:500 11px/1 'Jost',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px);transition:background .3s,color .3s}
+.reel-sound:hover{background:#F4EFE6;color:#1E4240}
+.reel-sound .sw{display:none}.reel-sound[aria-pressed="true"] .sw{display:inline}.reel-sound[aria-pressed="true"] .sx{display:none}
+body.hero-in .m-reserve{opacity:0;pointer-events:none;transform:translateY(20px)}
+.m-reserve{transition:opacity .35s,transform .35s}
+@media (max-width:760px){.reel-sound{bottom:22px;right:16px}}
 </style>
 <!-- Social icons: Font Awesome Free 6.5.2 (CC BY 4.0), fontawesome.com -->
 </head>
-<body>
+<body data-home>
 
 
-<header class="topnav" id="top">
+<header class="topnav is-clear" id="top">
   <button class="navtog" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
   <nav class="tlinks" id="mainNav" aria-label="Main">
     <a href="index.html" class="active" aria-current="page">Home</a>
@@ -366,13 +444,16 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
 </header>
 <div class="hero-frame">
 <section class="hero lf-hero" aria-label="The Avenue">
+  <div class="hero-vid">
+    <video muted loop playsinline autoplay preload="auto" aria-label="A short film inside The Avenue" poster="images/hero-poster-wide.jpg" data-wide="video/avenue-hero-wide.mp4" data-tall="video/avenue-hero-tall.mp4"></video>
+  </div>
   <div class="emb" aria-hidden="true"><span class="g1">19</span><span class="g2">20</span></div>
   <div class="lf-hero-c">
     <p class="lf-addr">108–110 Water Street · Baltimore, MD 21202</p>
-    <h1 class="lf-logo"><img src="images/logo-porcelain.png" alt="The Avenue"></h1>
-    <p class="lf-addr lf-est">Est. 1920</p>
+    <h1 class="lf-logo"><img src="images/logo-porcelain-1920.png" alt="The Avenue at 1920"></h1>
     <a class="lf-res" href="https://www.opentable.com/restref/client/?rid=1569706&restref=1569706&lang=en-US&ot_source=Restaurant%20website" target="_blank" rel="noopener" data-ot><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5 9.5 5 5 9.5 .5 5Z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>Make a Reservation</span><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5 9.5 5 5 9.5 .5 5Z" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
   </div>
+  <button type="button" class="reel-sound" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sw" d="M17 9c1.5 1.5 1.5 4.5 0 6M19.5 6.5c3 3 3 8 0 11"/><path class="sx" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound on</span></button>
   <a class="lf-down" href="#opening" aria-label="Scroll down"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1E4240" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5 9 11.5 13 7.5"/></svg></a>
 </section>
 </div>
@@ -381,14 +462,35 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
   <section class="opening" id="opening">
     <h2 class="lf-open-h"><span style="color:#1E4240">Upscale Southern,</span><br><span style="color:#8C6D45">now open on Water Street</span></h2>
     <p class="copy">The Avenue brings elevated Southern cooking, crafted cocktails and warm hospitality to downtown Baltimore. Two floors at 108–110 Water Street: the dining room and bar upstairs, <a href="https://nest-baltimore.com" target="_blank" rel="noopener">Nest Speakeasy</a> downstairs.</p>
-    <a class="btn" href="https://www.opentable.com/restref/client/?rid=1569706&restref=1569706&lang=en-US&ot_source=Restaurant%20website" target="_blank" rel="noopener" data-ot>Make a Reservation</a>
   </section>
 
-  <section class="photos" aria-label="From the kitchen">
-    <div class="photos-inner">
-      <img src="images/cauliflower.jpg" alt="Whole roasted cauliflower with collard green pesto" loading="lazy">
-      <img src="images/skillet-chicken.jpg" alt="Golden roast chicken over seasoned rice with pea shoots" loading="lazy">
+  <section class="ss" aria-roledescription="carousel" aria-label="The Avenue: the room and the food" tabindex="0">
+    <div class="ss-track">
+      <figure class="ss-slide is-on" aria-roledescription="slide" aria-label="1 of 5">
+        <img src="images/dining-editorial.jpg" alt="The Avenue dining room under the pressed-tin ceiling, a long table set with a green runner" style="object-position:center 58%">
+        <figcaption class="ss-cap"><span class="ss-num">01 / 05</span><span class="ss-title">The Dining Room</span><span class="ss-sub">108–110 Water Street</span></figcaption>
+      </figure>
+      <figure class="ss-slide" aria-roledescription="slide" aria-label="2 of 5">
+        <img src="images/fried-chicken.jpg" alt="Buttermilk fried chicken with house BBQ sauce" style="object-position:center 45%" loading="lazy">
+        <figcaption class="ss-cap"><span class="ss-num">02 / 05</span><span class="ss-title">Buttermilk Fried Chicken</span><span class="ss-sub">House BBQ sauce</span></figcaption>
+      </figure>
+      <figure class="ss-slide" aria-roledescription="slide" aria-label="3 of 5">
+        <img src="images/crab-cake.jpg" alt="Crab cake with charred broccolini and lemon butter" style="object-position:center 50%" loading="lazy">
+        <figcaption class="ss-cap"><span class="ss-num">03 / 05</span><span class="ss-title">Maryland Jumbo Lump Crab Cake</span><span class="ss-sub">Charred broccolini · lemon butter</span></figcaption>
+      </figure>
+      <figure class="ss-slide" aria-roledescription="slide" aria-label="4 of 5">
+        <img src="images/burger.jpg" alt="The Avenue burger with bacon and melted cheese" style="object-position:center 50%" loading="lazy">
+        <figcaption class="ss-cap"><span class="ss-num">04 / 05</span><span class="ss-title">The Avenue Burger</span><span class="ss-sub">Bacon · melted cheese · caramelized onion</span></figcaption>
+      </figure>
+      <figure class="ss-slide" aria-roledescription="slide" aria-label="5 of 5">
+        <img src="images/cauliflower-roasted.jpg" alt="Southern-spiced whole roasted cauliflower over collard green pesto" style="object-position:center 55%" loading="lazy">
+        <figcaption class="ss-cap"><span class="ss-num">05 / 05</span><span class="ss-title">Roasted Cauliflower</span><span class="ss-sub">Collard green pesto · bourbon apple chutney</span></figcaption>
+      </figure>
     </div>
+    <div class="ss-shade" aria-hidden="true"></div>
+    <button type="button" class="ss-arrow ss-prev" aria-label="Previous slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+    <button type="button" class="ss-arrow ss-next" aria-label="Next slide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="ss-dots"><button type="button" class="ss-dot is-on" aria-label="Show slide 1"><i></i></button><button type="button" class="ss-dot" aria-label="Show slide 2"><i></i></button><button type="button" class="ss-dot" aria-label="Show slide 3"><i></i></button><button type="button" class="ss-dot" aria-label="Show slide 4"><i></i></button><button type="button" class="ss-dot" aria-label="Show slide 5"><i></i></button></div>
   </section>
 
   <section class="visit" id="visit" aria-labelledby="visitTitle">
@@ -405,7 +507,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
       </div>
       <div class="rv">
         <p class="v-kick">Hours</p>
-        <ul class="hrs"><li><span class="h-name">Lunch</span><span class="h-time"><span class=h-days>Tuesday – Saturday</span>12 PM – 4 PM</span></li><li><span class="h-name">Dinner</span><span class="h-time"><span class=h-days>Tuesday – Saturday</span>5 PM – 12 AM</span></li><li><span class="h-name">Sunday</span><span class="h-time">11 AM – 4 PM · 5 PM – 12 AM</span></li><li><span class="h-name">Monday</span><span class="h-time">Closed</span></li></ul>
+        <ul class="hrs"><li><span class="h-name">Tuesday – Thursday</span><span class="h-time"><span class="h-ln"><em>Lunch</em>12 PM – 4 PM</span><span class="h-ln"><em>Dinner</em>5 PM – 12 AM</span></span></li><li><span class="h-name">Friday – Saturday</span><span class="h-time"><span class="h-ln"><em>Lunch</em>12 PM – 4 PM</span><span class="h-ln"><em>Dinner</em>5 PM – 1 AM</span></span></li><li><span class="h-name">Sunday</span><span class="h-time"><span class="h-ln"><em>Lunch</em>11 AM – 4 PM</span><span class="h-ln"><em>Dinner</em>5 PM – 12 AM</span></span></li><li><span class="h-name">Monday</span><span class="h-time">Closed</span></li></ul>
         <p class="hrs-note">Downstairs at the same address: <a href="https://nest-baltimore.com" target="_blank" rel="noopener">Nest Speakeasy</a>.</p>
       </div>
     </div>
@@ -416,7 +518,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
   <div class="footer-inner">
     <div class="footer-cols">
       <div class="footer-col" style="flex:1 1 260px;align-items:flex-start;gap:18px">
-        <img src="images/logo-midnight.png" alt="The Avenue" style="width:200px;height:auto">
+        <img src="images/logo-midnight-1920.png" alt="The Avenue at 1920" style="width:200px;height:auto">
         <div style="display:flex;align-items:center;gap:12px">
           <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#7A5F38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7v9a3 3 0 0 0 6 0V7"/><path d="M19 7v34"/><path d="M30 7c4 3 5 10 5 15h-5v19"/></svg>
           <span class="eyebrow" style="color:#7A5F38">Est. 1920 · Now Open on Water Street</span>
@@ -548,5 +650,40 @@ t.addEventListener('click',function(){var o=h.classList.toggle('open');t.setAttr
 document.querySelectorAll('[data-ot]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();m.showModal();});});
 document.getElementById('otClose').addEventListener('click',function(){m.close();});
 m.addEventListener('click',function(e){if(e.target===m)m.close();});})();</script>
-<a class="m-reserve" href="https://www.opentable.com/restref/client/?rid=1569706&restref=1569706&lang=en-US&ot_source=Restaurant%20website" target="_blank" rel="noopener" data-ot>Reserve a Table</a></body>
+<a class="m-reserve" href="https://www.opentable.com/restref/client/?rid=1569706&restref=1569706&lang=en-US&ot_source=Restaurant%20website" target="_blank" rel="noopener" data-ot>Reserve a Table</a><script>(function(){var ss=document.querySelector('.ss');if(!ss)return;
+var sl=[].slice.call(ss.querySelectorAll('.ss-slide')),dt=[].slice.call(ss.querySelectorAll('.ss-dot')),i=0,D=6000,t=null,left=D,start=0,paused=false;
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ss.style.setProperty('--ss-dur',D+'ms');
+function show(n){sl[i].classList.remove('is-on');i=(n+sl.length)%sl.length;sl[i].classList.add('is-on');
+ var im=sl[i].querySelector('img');if(im){im.style.animation='none';void im.offsetWidth;im.style.animation='';}
+ dt.forEach(function(d,k){d.classList.toggle('is-on',k===i);d.classList.toggle('is-done',k<i);var b=d.querySelector('i');b.style.display='none';void b.offsetWidth;b.style.display='';});
+ left=D;run();}
+function run(){clearTimeout(t);if(paused||rm)return;start=Date.now();t=setTimeout(function(){show(i+1);},left);}
+function pause(){if(paused)return;paused=true;clearTimeout(t);left=Math.max(400,left-(Date.now()-start));ss.classList.add('is-paused');}
+function resume(){if(!paused)return;paused=false;ss.classList.remove('is-paused');run();}
+ss.querySelector('.ss-next').addEventListener('click',function(){show(i+1);});
+ss.querySelector('.ss-prev').addEventListener('click',function(){show(i-1);});
+dt.forEach(function(d,k){d.addEventListener('click',function(){show(k);});});
+ss.addEventListener('mouseenter',pause);ss.addEventListener('mouseleave',resume);
+ss.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+var x0=null;ss.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+ss.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+document.addEventListener('visibilitychange',function(){document.hidden?pause():resume();});
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?resume():pause();},{threshold:.25}).observe(ss);}
+sl.slice(1).forEach(function(s){var im=s.querySelector('img');if(im)im.loading='eager';});
+run();})();</script>
+<script>(function(){var v=document.querySelector('.hero-vid video');if(!v)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tall=window.matchMedia&&matchMedia('(max-aspect-ratio: 4/5)').matches;
+if(tall)v.poster='images/dining-editorial.jpg';
+if(rm)return;
+v.src=tall?v.dataset.tall:v.dataset.wide;v.play().catch(function(){});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause();},{threshold:.1}).observe(v);}
+})();</script>
+<script>(function(){var n=document.querySelector('.topnav.is-clear'),h=document.querySelector('.lf-hero'),v=document.querySelector('.hero-vid video'),b=document.querySelector('.reel-sound');
+function onS(){var y=window.scrollY||0;if(n)n.classList.toggle('is-solid',y>h.offsetHeight-90);document.body.classList.toggle('hero-in',y<h.offsetHeight*0.6);}
+onS();window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);
+if(b&&v){b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.volume=.85;v.play().catch(function(){});}b.setAttribute('aria-pressed',String(!v.muted));b.querySelector('span').textContent=v.muted?'Sound on':'Sound off';});}
+})();</script>
+</body>
 </html>

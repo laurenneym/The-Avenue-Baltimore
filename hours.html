@@ -28,8 +28,10 @@
   "image": "https://avenuebaltimore.com/images/dining.jpg",
   "servesCuisine": ["Southern", "Comfort Food"],
   "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "12:00", "closes": "16:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "23:59"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "12:00", "closes": "16:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "17:00", "closes": "23:59"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:00", "closes": "16:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "17:00", "closes": "01:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "16:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "17:00", "closes": "23:59"}
   ],
@@ -252,7 +254,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
 .hrs .h-days{display:block;font-family:'Jost',Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7A6E62;margin-bottom:4px}
 .hrs-note{margin:16px 0 0;font-size:14px;color:#5C4F44}
 @media (max-width:860px){.visit-in{grid-template-columns:1fr}}
-.hp-in{max-width:680px;margin:0 auto;padding:clamp(56px,7vw,104px) clamp(20px,5vw,40px);text-align:center}
+.hp-in{max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,104px) clamp(20px,5vw,40px);text-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(40px,6vw,96px);align-items:start}
 .hp-in .hrs li{text-align:left}
 .hp-in .v-btns{justify-content:center}
 .hp-in .v-addr a{display:inline-block}
@@ -387,6 +389,9 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
 }
 @media (max-width:480px){.lf-seal-a .seal{width:170px}.lf-seal-b .seal{width:140px}.lf-seal-c .seal{width:124px}.lf-links{flex-direction:column;gap:14px}}
 @media (prefers-reduced-motion:reduce){.lf-seals .ring{animation:none}}
+.hrs .h-ln{display:block;line-height:1.5;white-space:nowrap}@media (max-width:620px){.hrs li{flex-direction:column;align-items:flex-start;gap:8px}.hrs .h-time{text-align:left}}.hrs .h-ln em{font-style:normal;font-family:'Jost',Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7A6E62;margin-right:12px}
+.hp-vid{position:sticky;top:96px;margin:0}.hp-ph{overflow:hidden;aspect-ratio:9/16;background:#1E4240}.hp-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}.hp-vid.in .hp-ph img{transform:scale(1)}.hp-vid:hover .hp-ph img{transform:scale(1.03)}.hp-vid figcaption{margin-top:12px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7A6E62}
+@media (max-width:900px){.hp-in{grid-template-columns:1fr}.hp-vid{position:static;max-width:460px;margin:8px auto 0}.hp-ph{aspect-ratio:4/5}}
 </style>
 <!-- Social icons: Font Awesome Free 6.5.2 (CC BY 4.0), fontawesome.com -->
 </head>
@@ -418,7 +423,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
       </div>
       <div class="hp-block rv">
         <p class="v-kick">Hours</p>
-        <ul class="hrs"><li><span class="h-name">Lunch</span><span class="h-time"><span class=h-days>Tuesday – Saturday</span>12 PM – 4 PM</span></li><li><span class="h-name">Dinner</span><span class="h-time"><span class=h-days>Tuesday – Saturday</span>5 PM – 12 AM</span></li><li><span class="h-name">Sunday</span><span class="h-time">11 AM – 4 PM · 5 PM – 12 AM</span></li><li><span class="h-name">Monday</span><span class="h-time">Closed</span></li></ul>
+        <ul class="hrs"><li><span class="h-name">Tuesday – Thursday</span><span class="h-time"><span class="h-ln"><em>Lunch</em>12 PM – 4 PM</span><span class="h-ln"><em>Dinner</em>5 PM – 12 AM</span></span></li><li><span class="h-name">Friday – Saturday</span><span class="h-time"><span class="h-ln"><em>Lunch</em>12 PM – 4 PM</span><span class="h-ln"><em>Dinner</em>5 PM – 1 AM</span></span></li><li><span class="h-name">Sunday</span><span class="h-time"><span class="h-ln"><em>Lunch</em>11 AM – 4 PM</span><span class="h-ln"><em>Dinner</em>5 PM – 12 AM</span></span></li><li><span class="h-name">Monday</span><span class="h-time">Closed</span></li></ul>
         <p class="hrs-note">Reservations recommended.</p>
       </div>
       <div class="hp-block rv">
@@ -431,6 +436,10 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
       </div>
       <p class="hp-nest rv">Downstairs at the same address: <a href="https://nest-baltimore.com" target="_blank" rel="noopener">Nest Speakeasy ↗</a></p>
     </div>
+    <figure class="hp-vid rv">
+<div class="hp-ph"><img src="images/dining-editorial.jpg" alt="The Avenue dining room under the pressed-tin ceiling, a long table set with a green runner" loading="lazy"></div>
+      <figcaption>The Dining Room · 108–110 Water Street</figcaption>
+    </figure>
   </section>
 </main>
 
@@ -439,7 +448,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
     <div class="cta-in rv">
       <p class="cta-k">Reservations</p>
       <h2 class="cta-h">Pull up a chair.</h2>
-      <p class="cta-p">Lunch and dinner Tuesday through Saturday, and all day Sunday, at 108–110 Water Street.</p>
+      <p class="cta-p">Lunch and dinner Tuesday through Sunday at 108–110 Water Street. Open until 1 AM on Fridays and Saturdays.</p>
       <div class="cta-btns"><a class="lf-res" href="https://www.opentable.com/restref/client/?rid=1569706&restref=1569706&lang=en-US&ot_source=Restaurant%20website" target="_blank" rel="noopener" data-ot><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5 9.5 5 5 9.5 .5 5Z" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>Reserve a Table</span><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5 9.5 5 5 9.5 .5 5Z" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
       <a class="cta-call" href="tel:+14106835070">or call (410) 683-5070</a></div>
     </div>
@@ -450,7 +459,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
   <div class="footer-inner">
     <div class="footer-cols">
       <div class="footer-col" style="flex:1 1 260px;align-items:flex-start;gap:18px">
-        <img src="images/logo-midnight.png" alt="The Avenue" style="width:200px;height:auto">
+        <img src="images/logo-midnight-1920.png" alt="The Avenue at 1920" style="width:200px;height:auto">
         <div style="display:flex;align-items:center;gap:12px">
           <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#7A5F38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7v9a3 3 0 0 0 6 0V7"/><path d="M19 7v34"/><path d="M30 7c4 3 5 10 5 15h-5v19"/></svg>
           <span class="eyebrow" style="color:#7A5F38">Est. 1920 · Now Open on Water Street</span>

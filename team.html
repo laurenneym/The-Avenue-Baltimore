@@ -28,8 +28,10 @@
   "image": "https://avenuebaltimore.com/images/dining.jpg",
   "servesCuisine": ["Southern", "Comfort Food"],
   "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "12:00", "closes": "16:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "23:59"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "12:00", "closes": "16:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "17:00", "closes": "23:59"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:00", "closes": "16:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "17:00", "closes": "01:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "16:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "17:00", "closes": "23:59"}
   ],
@@ -390,6 +392,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
 }
 @media (max-width:480px){.lf-seal-a .seal{width:170px}.lf-seal-b .seal{width:140px}.lf-seal-c .seal{width:124px}.lf-links{flex-direction:column;gap:14px}}
 @media (prefers-reduced-motion:reduce){.lf-seals .ring{animation:none}}
+.hrs .h-ln{display:block;line-height:1.5;white-space:nowrap}@media (max-width:620px){.hrs li{flex-direction:column;align-items:flex-start;gap:8px}.hrs .h-time{text-align:left}}.hrs .h-ln em{font-style:normal;font-family:'Jost',Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7A6E62;margin-right:12px}
 </style>
 <!-- Social icons: Font Awesome Free 6.5.2 (CC BY 4.0), fontawesome.com -->
 </head>
@@ -423,7 +426,7 @@ html.js .rv.in, html.js .opening > *.in, html.js .pillar.in, html.js .photos img
   <div class="footer-inner">
     <div class="footer-cols">
       <div class="footer-col" style="flex:1 1 260px;align-items:flex-start;gap:18px">
-        <img src="images/logo-midnight.png" alt="The Avenue" style="width:200px;height:auto">
+        <img src="images/logo-midnight-1920.png" alt="The Avenue at 1920" style="width:200px;height:auto">
         <div style="display:flex;align-items:center;gap:12px">
           <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#7A5F38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7v9a3 3 0 0 0 6 0V7"/><path d="M19 7v34"/><path d="M30 7c4 3 5 10 5 15h-5v19"/></svg>
           <span class="eyebrow" style="color:#7A5F38">Est. 1920 · Now Open on Water Street</span>
